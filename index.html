@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="医師夫婦のための週刊家計ニュース">
+<meta name="theme-color" content="#0f1117">
+<title>KAKEI — 週刊家計ニュース</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --bg2: #181b24;
+  --bg3: #1e2230;
+  --bg4: #252a38;
+  --line: rgba(255,255,255,0.07);
+  --line2: rgba(255,255,255,0.12);
+  --text: #eef0f5;
+  --text2: #8b90a0;
+  --text3: #555b6e;
+  --accent: #4f8ef7;
+  --accent2: #2563eb;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --purple: #a78bfa;
+  --teal: #2dd4bf;
+  --pink: #f472b6;
+  --r: 12px;
+  --r-sm: 8px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:2px}
+
+/* ── Layout ── */
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+
+/* ── Header ── */
+.header{
+  position:sticky;top:0;z-index:100;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  padding:0 16px;
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;
+  background:var(--accent2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:500;color:#fff;
+  letter-spacing:-0.5px;
+}
+.logo-text{
+  font-size:17px;font-weight:500;letter-spacing:-0.3px;color:var(--text);
+}
+.logo-ver{
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  border:1px solid var(--line2);border-radius:4px;padding:1px 5px;
+  margin-left:2px;vertical-align:2px;
+}
+.header-actions{display:flex;align-items:center;gap:6px}
+.hbtn{
+  width:36px;height:36px;border-radius:var(--r-sm);
+  background:transparent;border:1px solid var(--line2);
+  color:var(--text2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;transition:all .15s;position:relative;
+}
+.hbtn:hover{background:var(--bg3);color:var(--text)}
+.hbtn-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--red);
+  position:absolute;top:5px;right:5px;
+  border:1.5px solid var(--bg);
+}
+.update-bar{
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  padding:6px 0;border-top:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;
+}
+.update-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0}
+
+/* ── Tabs ── */
+.tabs-wrap{
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs-wrap::-webkit-scrollbar{display:none}
+.tabs{display:flex;padding:0 12px;gap:2px}
+.tab{
+  padding:10px 12px;font-size:12px;font-weight:400;
+  color:var(--text3);background:transparent;border:none;
+  border-bottom:2px solid transparent;cursor:pointer;
+  white-space:nowrap;transition:all .15s;
+  display:flex;align-items:center;gap:5px;
+}
+.tab:hover{color:var(--text2)}
+.tab.on{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
+.tab-icon{font-size:13px;opacity:.7}
+
+/* ── List ── */
+.list{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+
+/* ── Card ── */
+.card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r);cursor:pointer;
+  transition:border-color .15s,background .15s;overflow:hidden;
+}
+.card:hover{border-color:var(--line2);background:var(--bg3)}
+.card:active{background:var(--bg4)}
+.card-inner{display:flex;gap:12px;padding:14px}
+.card-ico{
+  width:42px;height:42px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;flex-shrink:0;
+}
+.card-body{flex:1;min-width:0}
+.card-top{display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap}
+.cat-tag{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  padding:2px 7px;border-radius:4px;
+}
+.new-pill{
+  font-family:var(--mono);font-size:9px;font-weight:500;
+  padding:2px 6px;border-radius:4px;
+  background:rgba(79,142,247,0.15);color:var(--accent);
+  border:1px solid rgba(79,142,247,0.25);
+}
+.saved-icon{font-size:12px;color:var(--text3);margin-left:auto}
+.card-title{
+  font-size:13px;font-weight:500;color:var(--text);
+  line-height:1.45;margin-bottom:5px;
+}
+.card-meta{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.card-date{font-family:var(--mono);font-size:10px;color:var(--text3)}
+.impact-pill{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10px;font-weight:500;padding:2px 7px;
+  border-radius:4px;
+}
+.card-chevron{color:var(--text3);font-size:14px;margin-left:auto;align-self:center;flex-shrink:0}
+
+/* ── Detail ── */
+.detail{padding:0 14px 80px}
+.back-row{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 0 10px;
+  font-size:13px;color:var(--text2);cursor:pointer;
+  background:transparent;border:none;
+}
+.back-row:hover{color:var(--text)}
+.d-hero{
+  border-radius:var(--r);padding:18px;margin-bottom:14px;
+  border:1px solid var(--line);
+}
+.d-cat{font-family:var(--mono);font-size:11px;font-weight:500;margin-bottom:8px}
+.d-title{font-size:19px;font-weight:500;line-height:1.35;margin-bottom:8px;color:var(--text)}
+.d-date{font-family:var(--mono);font-size:11px;color:var(--text3)}
+.section-lbl{
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  letter-spacing:.08em;margin:16px 0 8px;
+  display:flex;align-items:center;gap:6px;
+}
+.section-lbl::after{content:'';flex:1;height:1px;background:var(--line)}
+.impact-box{
+  display:flex;gap:12px;padding:14px;
+  border-radius:var(--r-sm);border:1px solid var(--line);
+  margin-bottom:12px;
+}
+.impact-ico{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;flex-shrink:0;
+}
+.impact-txt{font-size:13px;line-height:1.6;color:var(--text)}
+.desc-txt{
+  font-size:13px;line-height:1.75;color:var(--text2);
+  margin-bottom:14px;
+}
+.action-box{
+  border-radius:var(--r-sm);padding:14px;margin-bottom:14px;
+  border:1px solid var(--line);
+}
+.action-lbl{
+  font-family:var(--mono);font-size:10px;font-weight:500;
+  margin-bottom:8px;display:flex;align-items:center;gap:5px;
+}
+.action-txt{font-size:13px;line-height:1.7;color:var(--text2)}
+.links-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.link-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;padding:6px 11px;
+  border:1px solid var(--line2);border-radius:6px;
+  color:var(--accent);text-decoration:none;
+  background:var(--bg3);transition:all .15s;
+}
+.link-chip:hover{background:var(--bg4);border-color:var(--accent2)}
+.grafico-box{
+  border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;margin-bottom:16px;
+}
+.grafico-hdr{
+  padding:10px 14px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  display:flex;align-items:center;gap:6px;
+}
+.grafico-body{padding:14px;background:var(--bg2)}
+.d-actions{display:flex;gap:8px;margin-top:4px}
+.d-action-btn{
+  flex:1;padding:12px;border-radius:var(--r-sm);
+  background:var(--bg3);border:1px solid var(--line2);
+  color:var(--text2);font-size:12px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:6px;transition:all .15s;
+  font-family:var(--font);
+}
+.d-action-btn:hover{background:var(--bg4);color:var(--text)}
+.d-action-btn.primary{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.d-action-btn.primary:hover{background:#1d4ed8}
+
+/* ── Settings ── */
+.settings{padding:0 14px 80px}
+.s-back-row{
+  display:flex;align-items:center;gap:8px;
+  padding:14px 0 10px;font-size:13px;color:var(--text2);
+  cursor:pointer;background:transparent;border:none;
+}
+.s-back-row:hover{color:var(--text)}
+.s-title{font-size:18px;font-weight:500;margin-bottom:20px;color:var(--text)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.stat-c{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r-sm);padding:12px;
+}
+.stat-v{font-size:22px;font-weight:500;color:var(--text);font-family:var(--mono)}
+.stat-l{font-size:10px;color:var(--text3);margin-top:3px;font-family:var(--mono)}
+.s-sec-title{
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  letter-spacing:.08em;margin:20px 0 8px;
+  display:flex;align-items:center;gap:6px;
+}
+.s-sec-title::after{content:'';flex:1;height:1px;background:var(--line)}
+.s-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;
+}
+.s-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 14px;border-bottom:1px solid var(--line);
+}
+.s-row:last-child{border-bottom:none}
+.s-row-ico{
+  width:34px;height:34px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.s-row-body{flex:1;min-width:0}
+.s-row-label{font-size:13px;color:var(--text)}
+.s-row-sub{font-size:11px;color:var(--text3);margin-top:2px;line-height:1.4}
+.connect-btn{
+  font-size:11px;font-weight:500;font-family:var(--mono);
+  padding:6px 12px;border-radius:6px;
+  border:1px solid var(--line2);background:var(--bg3);
+  color:var(--text2);cursor:pointer;white-space:nowrap;
+  transition:all .15s;
+}
+.connect-btn:hover{background:var(--bg4);color:var(--text)}
+.connect-btn.done{
+  background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3);
+  color:var(--green);
+}
+.toggle{
+  width:42px;height:24px;border-radius:12px;
+  border:none;cursor:pointer;position:relative;
+  transition:background .2s;flex-shrink:0;
+}
+.toggle.on{background:var(--accent2)}
+.toggle.off{background:var(--bg4)}
+.toggle::after{
+  content:'';position:absolute;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;top:3px;transition:left .2s;
+}
+.toggle.on::after{left:21px}
+.toggle.off::after{left:3px}
+.s-note{
+  font-family:var(--mono);font-size:10px;color:var(--text3);
+  padding:10px 14px;border-top:1px solid var(--line);
+  line-height:1.6;
+}
+.week-sel{
+  font-size:12px;font-family:var(--mono);
+  border:1px solid var(--line2);border-radius:6px;
+  padding:5px 8px;background:var(--bg3);color:var(--text);
+  cursor:pointer;
+}
+.claude-btn{
+  width:100%;margin-top:16px;
+  padding:14px;border-radius:var(--r);
+  background:var(--bg2);border:1px solid var(--accent2);
+  color:var(--accent);font-size:13px;font-weight:500;
+  cursor:pointer;display:flex;align-items:center;
+  justify-content:center;gap:8px;font-family:var(--font);
+  transition:all .15s;
+}
+.claude-btn:hover{background:rgba(37,99,235,0.1)}
+
+/* ── Empty ── */
+.empty{
+  text-align:center;padding:60px 20px;
+  color:var(--text3);font-size:13px;
+  font-family:var(--mono);
+}
+
+/* ── Loader overlay ── */
+.loader{
+  display:none;position:fixed;inset:0;
+  background:rgba(15,17,23,0.85);
+  z-index:200;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;
+}
+.loader.show{display:flex}
+.spin{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid var(--line2);border-top-color:var(--accent);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-txt{font-family:var(--mono);font-size:12px;color:var(--text3)}
+
+/* ── Notification toast ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--bg3);border:1px solid var(--line2);
+  border-radius:var(--r);padding:10px 16px;
+  font-family:var(--mono);font-size:12px;color:var(--text);
+  z-index:300;opacity:0;pointer-events:none;
+  transition:opacity .3s;white-space:nowrap;
+}
+.toast.show{opacity:1}
+
+/* ── Responsive ── */
+@media(min-width:640px){
+  .app{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">¥K</div>
+        <div>
+          <span class="logo-text">KAKEI</span>
+          <span class="logo-ver">β</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="hbtn" id="notifBtn" title="通知設定" onclick="goSettings()">
+          🔔<div class="hbtn-dot" id="notifDot"></div>
+        </button>
+        <button class="hbtn" title="設定" onclick="goSettings()">⚙️</button>
+        <button class="hbtn" id="refreshBtn" title="最新ニュースをAIで取得" onclick="fetchLatest()">↻</button>
+      </div>
+    </div>
+    <div class="update-bar">
+      <div class="update-dot"></div>
+      <span id="updateLabel">読み込み中…</span>
+    </div>
+  </header>
+
+  <!-- Tabs -->
+  <div class="tabs-wrap" id="tabsWrap">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <!-- Views -->
+  <div id="listView"></div>
+  <div id="detailView" style="display:none"></div>
+  <div id="settingsView" style="display:none"></div>
+</div>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="spin"></div>
+  <div class="loader-txt" id="loaderTxt">最新ニュースを取得中…</div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ──────────── DATA ──────────── */
+const GENRES = [
+  {id:'all',    label:'すべて',   icon:'📋'},
+  {id:'invest', label:'投資・NISA',icon:'📈'},
+  {id:'energy', label:'光熱費',   icon:'⚡'},
+  {id:'point',  label:'ポイント', icon:'💳'},
+  {id:'system', label:'制度・税制',icon:'🏛️'},
+  {id:'medical',label:'医療・社保',icon:'🩺'},
+  {id:'living', label:'住居・ローン',icon:'🏠'},
+  {id:'life',   label:'生活費',   icon:'🛒'},
+  {id:'travel', label:'旅行・マイル',icon:'✈️'},
+];
+
+const CAT = {
+  invest: {bg:'rgba(59,130,246,0.12)',border:'rgba(59,130,246,0.25)',text:'#60a5fa',ico:'📈'},
+  energy: {bg:'rgba(245,158,11,0.12)',border:'rgba(245,158,11,0.25)',text:'#fbbf24',ico:'⚡'},
+  point:  {bg:'rgba(244,114,182,0.12)',border:'rgba(244,114,182,0.25)',text:'#f472b6',ico:'💳'},
+  system: {bg:'rgba(167,139,250,0.12)',border:'rgba(167,139,250,0.25)',text:'#a78bfa',ico:'🏛️'},
+  medical:{bg:'rgba(45,212,191,0.12)',border:'rgba(45,212,191,0.25)',text:'#2dd4bf',ico:'🩺'},
+  living: {bg:'rgba(34,197,94,0.12)',border:'rgba(34,197,94,0.25)',text:'#4ade80',ico:'🏠'},
+  life:   {bg:'rgba(251,191,36,0.12)',border:'rgba(251,191,36,0.25)',text:'#fbbf24',ico:'🛒'},
+  travel: {bg:'rgba(139,92,246,0.12)',border:'rgba(139,92,246,0.25)',text:'#c084fc',ico:'✈️'},
+};
+
+const IMP = {
+  good:{bg:'rgba(34,197,94,0.1)',border:'rgba(34,197,94,0.2)',ico:'#22c55e',text:'#4ade80',symbol:'↑'},
+  warn:{bg:'rgba(245,158,11,0.1)',border:'rgba(245,158,11,0.2)',ico:'#f59e0b',text:'#fbbf24',symbol:'⚠'},
+  bad: {bg:'rgba(239,68,68,0.1)', border:'rgba(239,68,68,0.2)', ico:'#ef4444',text:'#f87171',symbol:'↓'},
+};
+
+const NEWS = [
+  {id:'e1',genre:'energy',isNew:true,
+   title:'夏の電気・ガス補助が決定。7〜9月に3か月で約5,000円軽減',
+   date:'2026年5月26日 閣議決定',
+   impact:'家計へのインパクト：月1,500〜2,000円お得（7〜9月）',impactLevel:'good',
+   desc:'中東情勢の悪化を受け、政府は7〜9月の電気・ガス料金補助を閣議決定しました。電気は7月・9月が1kWhあたり3.5円引き、8月が4.5円引きとなります。申請は不要で電力会社が自動適用。医師夫婦のような高所得世帯も全員が対象です。補助終了後（10月以降）は再び上昇する可能性があるため、省エネ対策の継続が重要です。',
+   action:'申請不要。7月検針分から自動適用されます。10月以降の反動値上がりに備え、エコキュート等の省エネ設備の補助金も確認してください。',
+   links:[
+     {label:'補助金ポータル 閣議決定詳細',url:'https://hojyokin-portal.jp/columns/denki_gas_hojyo'},
+     {label:'エネチェンジ 補助最新情報',url:'https://enechange.jp/articles/electricity-subsidy'},
+     {label:'経済産業省 資源エネルギー庁',url:'https://www.enecho.meti.go.jp/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <defs><marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#444"/></marker></defs>
+     <rect x="4" y="50" width="118" height="60" rx="8" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+     <text x="63" y="76" font-size="11" font-weight="500" fill="#fbbf24" text-anchor="middle" font-family="DM Mono,monospace">政府閣議決定</text>
+     <text x="63" y="94" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">2026年5月26日</text>
+     <line x1="124" y1="80" x2="144" y2="80" stroke="#444" stroke-width="1" marker-end="url(#ar)"/>
+     <rect x="146" y="50" width="118" height="60" rx="8" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+     <text x="205" y="76" font-size="11" font-weight="500" fill="#fbbf24" text-anchor="middle" font-family="DM Mono,monospace">電力会社が申請</text>
+     <text x="205" y="94" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">申請不要・自動</text>
+     <line x1="266" y1="80" x2="286" y2="80" stroke="#444" stroke-width="1" marker-end="url(#ar)"/>
+     <rect x="288" y="35" width="130" height="90" rx="8" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="353" y="60" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">7月・9月</text>
+     <text x="353" y="77" font-size="12" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">-3.5円/kWh</text>
+     <text x="353" y="94" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">8月</text>
+     <text x="353" y="111" font-size="12" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">-4.5円/kWh</text>
+     <line x1="420" y1="80" x2="438" y2="80" stroke="#444" stroke-width="1" marker-end="url(#ar)"/>
+     <rect x="440" y="50" width="96" height="60" rx="8" fill="rgba(79,142,247,0.1)" stroke="rgba(79,142,247,0.25)" stroke-width="1"/>
+     <text x="488" y="74" font-size="10" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">3か月で</text>
+     <text x="488" y="91" font-size="13" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">約5,000円</text>
+     <text x="270" y="148" font-size="10" fill="#555" text-anchor="middle" font-family="DM Mono,monospace">※ 申請不要 / 自動値引き / 全家庭対象</text>
+   </svg>`
+  },
+  {id:'i1',genre:'invest',isNew:true,
+   title:'iDeCo「10年ルール」2026年から開始。受取順序で数百万円の差が出る可能性',
+   date:'2026年1月1日 施行済み',
+   impact:'影響度：大（受取タイミング次第で大きな税負担増）',impactLevel:'warn',
+   desc:'2026年1月以降、iDeCoの一時金と退職金受取の間が10年未満だと退職所得控除の重複利用ができなくなりました。勤務医の場合、病院退職金＋iDeCo一時金の設計が重要です。対策は「iDeCo先受取→退職金10年以上後」か「iDeCoを年金受取に切替」の2択。2027年からは拠出上限が月6.2万円に増額予定のため、今から最大限拠出しておくことが推奨されます。',
+   action:'iDeCoの受取方法・タイミングを税理士と試算。拠出は今から最大化。年金受取への切替も有力な選択肢。夫婦2人分で効果2倍。',
+   links:[
+     {label:'10年ルール詳細解説',url:'https://www.behavior.co.jp/blog/ideco-10year-rule-tax-2026'},
+     {label:'NISA vs iDeCo 2026比較',url:'https://ikigai.town/ja/columns/senior-money/nisa-vs-ideco.html'},
+     {label:'節税シミュレーション Finvoy',url:'https://finvoy-lifeplan.jp/blog/ideco-nisa.html'},
+   ],
+   grafico:`<svg viewBox="0 0 540 170" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <rect x="4" y="30" width="162" height="130" rx="8" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+     <text x="85" y="54" font-size="11" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">× NGパターン</text>
+     <text x="85" y="74" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">iDeCo一時金 60歳</text>
+     <text x="85" y="90" font-size="10" fill="#666" text-anchor="middle" font-family="DM Mono,monospace">↓ 5年後</text>
+     <text x="85" y="106" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">退職金 65歳</text>
+     <text x="85" y="126" font-size="10" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">→ 控除重複なし</text>
+     <text x="85" y="142" font-size="10" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">税負担が増大 ⚠</text>
+     <rect x="190" y="30" width="162" height="130" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="271" y="54" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">◎ OK パターンA</text>
+     <text x="271" y="74" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">iDeCo一時金 60歳</text>
+     <text x="271" y="90" font-size="10" fill="#666" text-anchor="middle" font-family="DM Mono,monospace">↓ 10年以上後</text>
+     <text x="271" y="106" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">退職金 70歳〜</text>
+     <text x="271" y="126" font-size="10" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">→ 控除を両方活用</text>
+     <text x="271" y="142" font-size="10" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">節税効果を最大化</text>
+     <rect x="376" y="30" width="160" height="130" rx="8" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+     <text x="456" y="54" font-size="11" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">○ OK パターンB</text>
+     <text x="456" y="74" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">iDeCoを年金受取に</text>
+     <text x="456" y="90" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">公的年金控除を活用</text>
+     <text x="456" y="110" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">退職金は通常受取</text>
+     <text x="456" y="130" font-size="10" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">→ 両控除を利用</text>
+   </svg>`
+  },
+  {id:'p1',genre:'point',isNew:false,
+   title:'楽天Pay・楽天カード2026年3月から改悪。還元率1.5%→1.0%に',
+   date:'2026年3月 適用済み',
+   impact:'影響度：中（月5万円利用で年▲3,000ポイント）',impactLevel:'bad',
+   desc:'楽天Payの最大還元率が1.5%から1.0%に引き下げられました。公共料金のカード払いも1%→0.5%に半減。楽天市場での買い回りやトラベルは引き続き価値がありますが、公共料金・保険料の引落は高還元カードへの切替が有利です。医師夫婦で月の固定費が大きい場合、年間で数万円単位の差が生じます。',
+   action:'公共料金の引落カードを高還元カード（三井住友NL等）に変更を検討。楽天市場SPU維持は継続して良い。',
+   links:[
+     {label:'楽天Pay改悪まとめ',url:'https://pay-route.co.jp/article/2026/04/23/latest-rakuten-point-reduction-and-card-payback-comparison-guide/'},
+     {label:'オトクレカ 改悪詳細',url:'https://otokureka.com/rakuten-deterioration/'},
+     {label:'乗換先カード比較',url:'https://www.iwataworks.jp/rakuten-card-reward-rate-downgrade/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <defs><marker id="ar2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#444"/></marker></defs>
+     <rect x="4" y="20" width="240" height="130" rx="8" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+     <text x="124" y="44" font-size="11" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">改悪前（〜2026年2月）</text>
+     <text x="124" y="66" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">楽天Pay：最大1.5%還元</text>
+     <text x="124" y="84" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">公共料金：1.0%還元</text>
+     <text x="124" y="104" font-size="12" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">月5万円 → 年9,000P</text>
+     <text x="124" y="136" font-size="10" fill="#555" text-anchor="middle" font-family="DM Mono,monospace">（改悪前）</text>
+     <line x1="248" y1="85" x2="272" y2="85" stroke="#444" stroke-width="1.5" marker-end="url(#ar2)"/>
+     <rect x="274" y="20" width="262" height="130" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="405" y="44" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">改悪後（2026年3月〜）</text>
+     <text x="405" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">楽天Pay：最大1.0%還元</text>
+     <text x="405" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">公共料金：0.5%還元</text>
+     <text x="405" y="100" font-size="12" font-weight="500" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">月5万円 → 年6,000P</text>
+     <text x="405" y="118" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">対策：固定費は他カードへ</text>
+     <text x="405" y="136" font-size="10" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">三井住友NL / JCB W 等</text>
+   </svg>`
+  },
+  {id:'s1',genre:'system',isNew:false,
+   title:'2027年からiDeCo拠出上限が大幅引上げ。勤務医は月最大6.2万円へ',
+   date:'2027年1月 施行予定',
+   impact:'影響度：大（年収1,000万なら年間節税+30万円超も）',impactLevel:'good',
+   desc:'2027年1月から会社員（勤務医）のiDeCo拠出上限が月6.2万円に引き上げられる予定です。年収1,000万円の医師は所得税・住民税率が高いため節税効果が絶大です。月6万円拠出なら年間節税額は30〜40万円以上になる試算も。夫婦2人で合わせると60万円超の節税効果が期待できます。',
+   action:'2026年中に現行iDeCo拠出を最大化。2027年の増額手続きに備え証券会社への確認を。夫婦2人分で効果が2倍。',
+   links:[
+     {label:'iDeCo・NISA優先順位ガイド',url:'https://taxlabor.com/nisa-ideco-yusenzyuni-2026/'},
+     {label:'ほけんのAI 組合せ解説',url:'https://www.behavior.co.jp/blog/how-to-combine-ideco-nisa'},
+     {label:'新NISA完全ガイド 2026',url:'https://kabucho.com/articles/nisa-complete-guide-2026'},
+   ],
+   grafico:`<svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <defs><marker id="ar3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#444"/></marker></defs>
+     <rect x="4" y="20" width="158" height="130" rx="8" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.25)" stroke-width="1"/>
+     <text x="83" y="44" font-size="11" font-weight="500" fill="#a78bfa" text-anchor="middle" font-family="DM Mono,monospace">現行（〜2026年）</text>
+     <text x="83" y="68" font-size="16" font-weight="500" fill="#a78bfa" text-anchor="middle" font-family="DM Mono,monospace">月2.3万円</text>
+     <text x="83" y="90" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">年27.6万円まで</text>
+     <text x="83" y="112" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">節税（税率40%）</text>
+     <text x="83" y="132" font-size="14" font-weight="500" fill="#a78bfa" text-anchor="middle" font-family="DM Mono,monospace">≈11万円/年</text>
+     <line x1="164" y1="85" x2="186" y2="85" stroke="#444" stroke-width="1.5" marker-end="url(#ar3)"/>
+     <rect x="188" y="20" width="162" height="130" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="269" y="44" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">2027年〜（引上げ後）</text>
+     <text x="269" y="68" font-size="16" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">月6.2万円</text>
+     <text x="269" y="90" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">年74.4万円まで</text>
+     <text x="269" y="112" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">節税（税率40%）</text>
+     <text x="269" y="132" font-size="14" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">≈30万円/年</text>
+     <rect x="370" y="46" width="166" height="78" rx="8" fill="rgba(59,130,246,0.1)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+     <text x="453" y="72" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">夫婦2人の追加節税</text>
+     <text x="453" y="96" font-size="18" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">+76万円/年</text>
+     <text x="453" y="114" font-size="10" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">（現行比）</text>
+   </svg>`
+  },
+  {id:'m1',genre:'medical',isNew:true,
+   title:'2026年10月 社会保険の適用拡大。51人以上の事業所でパート加入義務化',
+   date:'2026年10月 予定',
+   impact:'影響度：中（開業医の場合はクリニック運営に影響）',impactLevel:'warn',
+   desc:'従業員51人以上の企業・クリニックでも社会保険加入が義務化される範囲が拡大します。勤務医夫婦自身への直接影響は少ないですが、開業医の場合はパートスタッフの保険料負担が増加する可能性があります。社会保険料は労使折半のため、クリニックの経営コストにも影響します。',
+   action:'開業医の場合はクリニックスタッフの社保加入要件を社労士と再確認。勤務医は影響軽微だが知識として把握を。',
+   links:[
+     {label:'厚生労働省 適用拡大ページ',url:'https://www.mhlw.go.jp/'},
+     {label:'社保適用拡大 詳細解説',url:'https://www.nikkei.com/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <rect x="4" y="20" width="160" height="110" rx="8" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.25)" stroke-width="1"/>
+     <text x="84" y="44" font-size="11" font-weight="500" fill="#2dd4bf" text-anchor="middle" font-family="DM Mono,monospace">勤務医夫婦</text>
+     <text x="84" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">直接影響：小</text>
+     <text x="84" y="82" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">既に社保加入済み</text>
+     <text x="84" y="100" font-size="10" fill="#2dd4bf" text-anchor="middle" font-family="DM Mono,monospace">iDeCo節税で対応</text>
+     <rect x="180" y="20" width="175" height="110" rx="8" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.25)" stroke-width="1"/>
+     <text x="268" y="44" font-size="11" font-weight="500" fill="#fbbf24" text-anchor="middle" font-family="DM Mono,monospace">開業医の場合 ⚠</text>
+     <text x="268" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">51人以上のクリニック</text>
+     <text x="268" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">パートも社保加入義務</text>
+     <text x="268" y="98" font-size="10" fill="#f59e0b" text-anchor="middle" font-family="DM Mono,monospace">社労士に相談推奨</text>
+     <rect x="370" y="20" width="166" height="110" rx="8" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+     <text x="453" y="44" font-size="11" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">活用できる制度</text>
+     <text x="453" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">iDeCo / NISA</text>
+     <text x="453" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">フル活用で節税</text>
+     <text x="453" y="100" font-size="10" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">負担増をカバー</text>
+   </svg>`
+  },
+  {id:'l1',genre:'living',isNew:false,
+   title:'住宅ローン変動金利が上昇傾向。2026年後半も追加利上げの観測あり',
+   date:'2026年5月 日銀会合',
+   impact:'影響度：大（残高3,000万・0.5%上昇で年+15万円）',impactLevel:'warn',
+   desc:'日銀の段階的な利上げにより、変動金利型住宅ローンの金利が上昇しています。残高3,000万円で金利が0.5%上がると年間15万円程度の返済増になります。医師夫婦は収入が安定している分、変動維持と繰上返済の組み合わせが選択肢になりやすいです。',
+   action:'現在の変動金利と残高を確認。固定金利との差を計算して繰上返済か借換えを検討。インデックス投資の利回りと天秤にかけてFPに相談を。',
+   links:[
+     {label:'住宅金融支援機構 金利情報',url:'https://www.jhf.go.jp/'},
+     {label:'日経 変動金利動向',url:'https://www.nikkei.com/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <text x="270" y="20" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">変動金利0.5%上昇シミュレーション（残高別年間増加額）</text>
+     <rect x="4" y="32" width="118" height="60" rx="8" fill="rgba(167,139,250,0.08)" stroke="rgba(167,139,250,0.25)" stroke-width="1"/>
+     <text x="63" y="56" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">残高1,000万</text>
+     <text x="63" y="76" font-size="15" font-weight="500" fill="#a78bfa" text-anchor="middle" font-family="DM Mono,monospace">+5万円</text>
+     <rect x="135" y="32" width="118" height="60" rx="8" fill="rgba(245,158,11,0.08)" stroke="rgba(245,158,11,0.25)" stroke-width="1"/>
+     <text x="194" y="56" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">残高2,000万</text>
+     <text x="194" y="76" font-size="15" font-weight="500" fill="#fbbf24" text-anchor="middle" font-family="DM Mono,monospace">+10万円</text>
+     <rect x="266" y="32" width="118" height="60" rx="8" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+     <text x="325" y="56" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">残高3,000万</text>
+     <text x="325" y="76" font-size="15" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">+15万円</text>
+     <rect x="397" y="32" width="139" height="60" rx="8" fill="rgba(239,68,68,0.12)" stroke="rgba(239,68,68,0.35)" stroke-width="1"/>
+     <text x="467" y="56" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">残高4,000万</text>
+     <text x="467" y="76" font-size="15" font-weight="500" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">+20万円</text>
+     <text x="270" y="118" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">対策：① 繰上返済  ② 固定への借換え  ③ 変動維持+NISA運用で利回り差を活用</text>
+     <text x="270" y="138" font-size="10" fill="#555" text-anchor="middle" font-family="DM Mono,monospace">高収入の医師夫婦は③が選択肢に入りやすい。FPに相談してシミュレーションを。</text>
+   </svg>`
+  },
+  {id:'lf1',genre:'life',isNew:false,
+   title:'食品値上がりが2026年も継続。年間家計負担は+5〜8万円の試算',
+   date:'2026年 通年',
+   impact:'影響度：中（外食・デリバリー費が気づかず膨らむリスク）',impactLevel:'bad',
+   desc:'原材料費・輸送コストの高騰を受け、食品・外食の価格上昇が続いています。医師夫婦の場合、外食・デリバリー費用が家計の大きな割合を占めることが多く、気づかないうちに月2〜3万円増加しているケースも。ふるさと納税の食品枠を積極活用することで実質的な食費を抑えることができます。',
+   action:'家計簿アプリ（マネーフォワードME等）で食費の変化を可視化。ふるさと納税で食品を優先確保（年収1,000万×夫婦で上限50〜60万円分）。',
+   links:[
+     {label:'総務省 消費者物価指数',url:'https://www.stat.go.jp/'},
+     {label:'ふるさと納税ガイド 2026',url:'https://www.furusato-tax.jp/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <rect x="4" y="20" width="155" height="120" rx="8" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+     <text x="82" y="44" font-size="11" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">問題</text>
+     <text x="82" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">食費・外食費が</text>
+     <text x="82" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">年+5〜8万円増</text>
+     <text x="82" y="100" font-size="10" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">気づかず支出増</text>
+     <text x="82" y="118" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">がリスク</text>
+     <rect x="175" y="20" width="160" height="120" rx="8" fill="rgba(59,130,246,0.08)" stroke="rgba(59,130,246,0.25)" stroke-width="1"/>
+     <text x="255" y="44" font-size="11" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">可視化</text>
+     <text x="255" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">マネーフォワードME</text>
+     <text x="255" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">で支出を自動集計</text>
+     <text x="255" y="100" font-size="10" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">カテゴリ別に把握</text>
+     <rect x="352" y="20" width="184" height="120" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="444" y="44" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">ふるさと納税</text>
+     <text x="444" y="64" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">夫婦で上限50〜60万円</text>
+     <text x="444" y="80" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">米・肉・魚介を返礼品で</text>
+     <text x="444" y="100" font-size="14" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">実質2,000円</text>
+     <text x="444" y="118" font-size="10" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">で数万円分の食品確保</text>
+   </svg>`
+  },
+  {id:'t1',genre:'travel',isNew:true,
+   title:'ANAマイルの有効期限ルール変更。36か月→失効なし（一部条件あり）の方向で検討中',
+   date:'2026年5月 業界動向',
+   impact:'影響度：中（貯めたマイルを失わずに活用しやすくなる可能性）',impactLevel:'good',
+   desc:'ANAが一部会員向けにマイル有効期限の緩和を検討中という業界情報が出ています。現在は36か月の期限があり、医師のように多忙で旅行頻度が不規則なライフスタイルでは失効リスクがあります。JALも同様の動向を注視。マイルは「陸マイラー活動」×「クレカ積立」の組み合わせで効率よく貯めることができます。',
+   action:'現在のANA/JALマイル残高と失効期限を確認。SPGアメックスやANAカードワイドゴールドは特に医師夫婦に相性が良い。マイル用クレカと節税（iDeCo）の優先度を整理。',
+   links:[
+     {label:'ANA マイレージクラブ公式',url:'https://www.ana.co.jp/ja/jp/amc/'},
+     {label:'JAL マイレージバンク公式',url:'https://www.jal.co.jp/jmb/'},
+     {label:'陸マイラー向けカード比較 2026',url:'https://www.nikkei.com/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 160" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <defs><marker id="ar4" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#444"/></marker></defs>
+     <text x="270" y="18" font-size="11" font-weight="500" fill="#c084fc" text-anchor="middle" font-family="DM Mono,monospace">医師夫婦のマイル最大化フロー</text>
+     <rect x="4" y="30" width="118" height="60" rx="8" fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+     <text x="63" y="56" font-size="10" font-weight="500" fill="#c084fc" text-anchor="middle" font-family="DM Mono,monospace">クレカ積立</text>
+     <text x="63" y="72" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">NISA×マイルカード</text>
+     <line x1="124" y1="60" x2="144" y2="60" stroke="#444" stroke-width="1" marker-end="url(#ar4)"/>
+     <rect x="146" y="30" width="118" height="60" rx="8" fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+     <text x="205" y="56" font-size="10" font-weight="500" fill="#c084fc" text-anchor="middle" font-family="DM Mono,monospace">日常決済</text>
+     <text x="205" y="72" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">医院経費もカードで</text>
+     <line x1="266" y1="60" x2="286" y2="60" stroke="#444" stroke-width="1" marker-end="url(#ar4)"/>
+     <rect x="288" y="30" width="118" height="60" rx="8" fill="rgba(139,92,246,0.1)" stroke="rgba(139,92,246,0.25)" stroke-width="1"/>
+     <text x="347" y="56" font-size="10" font-weight="500" fill="#c084fc" text-anchor="middle" font-family="DM Mono,monospace">マイル貯蓄</text>
+     <text x="347" y="72" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">ビジネスクラス狙い</text>
+     <line x1="408" y1="60" x2="428" y2="60" stroke="#444" stroke-width="1" marker-end="url(#ar4)"/>
+     <rect x="430" y="30" width="106" height="60" rx="8" fill="rgba(34,197,94,0.1)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="483" y="56" font-size="10" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">国際線特典</text>
+     <text x="483" y="72" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">夫婦でJ/Fクラス</text>
+     <text x="270" y="118" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">おすすめカード：SPGアメックス（Marriottボーナス） / ANAワイドゴールド / JCBゴールド</text>
+     <text x="270" y="138" font-size="10" fill="#555" text-anchor="middle" font-family="DM Mono,monospace">NISA積立＋マイルカードを組み合わせると節税＆マイル両立が可能</text>
+   </svg>`
+  },
+  {id:'t2',genre:'travel',isNew:false,
+   title:'ふるさと納税×旅行。返礼品で宿泊券・体験が取れる自治体が増加中',
+   date:'2026年 通年',
+   impact:'影響度：中〜大（夫婦2人で数十万円分の旅行体験が実質2,000円に）',impactLevel:'good',
+   desc:'ふるさと納税の返礼品に宿泊券・温泉旅行・体験チケットが大幅に増えています。年収1,000万円の医師夫婦の場合、ふるさと納税の上限が一人あたり約25〜30万円（合計50〜60万円）になるため、食品だけでなく旅行体験にも振り分けることで大幅な節約ができます。沖縄・北海道・京都の高級旅館の宿泊券も人気です。',
+   action:'ふるさと納税の上限額をシミュレーションして、旅行体験系返礼品を計画的に確保。さとふる・ふるなびでカテゴリ検索を。',
+   links:[
+     {label:'さとふる 旅行・体験カテゴリ',url:'https://www.satofull.jp/'},
+     {label:'ふるなび 宿泊券特集',url:'https://furunavi.jp/'},
+     {label:'ふるさと納税上限シミュレーション',url:'https://www.furusato-tax.jp/'},
+   ],
+   grafico:`<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" width="100%">
+     <rect x="4" y="20" width="250" height="110" rx="8" fill="rgba(239,68,68,0.08)" stroke="rgba(239,68,68,0.25)" stroke-width="1"/>
+     <text x="129" y="46" font-size="11" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">通常で旅行する場合</text>
+     <text x="129" y="68" font-size="14" font-weight="500" fill="#f87171" text-anchor="middle" font-family="DM Mono,monospace">1泊2名 高級旅館</text>
+     <text x="129" y="90" font-size="16" font-weight="500" fill="#ef4444" text-anchor="middle" font-family="DM Mono,monospace">3〜10万円</text>
+     <text x="129" y="114" font-size="10" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">全額自腹</text>
+     <rect x="270" y="20" width="266" height="110" rx="8" fill="rgba(34,197,94,0.08)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+     <text x="403" y="46" font-size="11" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">ふるさと納税の返礼品で</text>
+     <text x="403" y="68" font-size="14" font-weight="500" fill="#4ade80" text-anchor="middle" font-family="DM Mono,monospace">同じ宿泊体験が</text>
+     <text x="403" y="92" font-size="18" font-weight="500" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">実質2,000円</text>
+     <text x="403" y="114" font-size="10" fill="#22c55e" text-anchor="middle" font-family="DM Mono,monospace">夫婦で年50〜60万円分確保可能</text>
+   </svg>`
+  },
+];
+
+/* ──────────── STATE ──────────── */
+let tab = 'all';
+let savedIds = new Set(JSON.parse(localStorage.getItem('kakei_saved')||'[]'));
+let notifOn = false;
+let gConnected = false;
+let lineConnected = false;
+let notifDay = '日曜日';
+
+/* ──────────── INIT ──────────── */
+function init(){
+  buildTabs();
+  renderList();
+  updateHeader();
+}
+
+function updateHeader(){
+  const now = new Date();
+  const fmt = now.getFullYear()+'/'+(now.getMonth()+1)+'/'+now.getDate();
+  const newCount = NEWS.filter(n=>n.isNew).length;
+  document.getElementById('updateLabel').textContent =
+    fmt+' 更新 · 新着'+newCount+'件';
+}
+
+/* ──────────── TABS ──────────── */
+function buildTabs(){
+  document.getElementById('tabs').innerHTML = GENRES.map(g=>
+    `<button class="tab ${g.id===tab?'on':''}" onclick="switchTab('${g.id}')">
+       <span class="tab-icon">${g.icon}</span>${g.label}
+     </button>`
+  ).join('');
+}
+
+function switchTab(t){
+  tab = t;
+  buildTabs();
+  renderList();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ──────────── LIST ──────────── */
+function filteredNews(){
+  return tab==='all' ? NEWS : NEWS.filter(n=>n.genre===tab);
+}
+
+function renderList(){
+  const lv = document.getElementById('listView');
+  const dv = document.getElementById('detailView');
+  const sv = document.getElementById('settingsView');
+  lv.style.display=''; dv.style.display='none'; sv.style.display='none';
+
+  const items = filteredNews();
+  if(!items.length){
+    lv.innerHTML='<div class="empty">このジャンルのニュースはありません</div>';
+    return;
+  }
+  lv.innerHTML=`<div class="list">${items.map(cardHTML).join('')}</div>`;
+}
+
+function cardHTML(n){
+  const c = CAT[n.genre];
+  const imp = IMP[n.impactLevel];
+  const sv = savedIds.has(n.id);
+  return `<div class="card" onclick="showDetail('${n.id}')">
+    <div class="card-inner">
+      <div class="card-ico" style="background:${c.bg};border:1px solid ${c.border}">${c.ico}</div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="cat-tag" style="background:${c.bg};color:${c.text};border:1px solid ${c.border}">${GENRES.find(g=>g.id===n.genre)?.label||n.genre}</span>
+          ${n.isNew?'<span class="new-pill">NEW</span>':''}
+          ${sv?'<span class="saved-icon" style="margin-left:auto">🔖</span>':''}
+        </div>
+        <div class="card-title">${n.title}</div>
+        <div class="card-meta">
+          <span class="card-date">${n.date}</span>
+          <span class="impact-pill" style="background:${imp.bg};color:${imp.text};border:1px solid ${imp.border}">${imp.symbol} ${n.impactLevel==='good'?'プラス':n.impactLevel==='bad'?'要対策':'要注意'}</span>
+        </div>
+      </div>
+      <span class="card-chevron">›</span>
+    </div>
+  </div>`;
+}
+
+/* ──────────── DETAIL ──────────── */
+function showDetail(id){
+  const n = NEWS.find(x=>x.id===id);
+  if(!n) return;
+  const c = CAT[n.genre];
+  const imp = IMP[n.impactLevel];
+  const sv = savedIds.has(n.id);
+
+  document.getElementById('listView').style.display='none';
+  document.getElementById('settingsView').style.display='none';
+  const dv = document.getElementById('detailView');
+  dv.style.display='';
+  dv.innerHTML=`<div class="detail">
+    <button class="back-row" onclick="renderList()">‹ 一覧に戻る</button>
+    <div class="d-hero" style="background:${c.bg};border-color:${c.border}">
+      <div class="d-cat" style="color:${c.text}">${c.ico} ${GENRES.find(g=>g.id===n.genre)?.label||n.genre} ${n.isNew?'<span class="new-pill">NEW</span>':''}</div>
+      <div class="d-title">${n.title}</div>
+      <div class="d-date">${n.date}</div>
+    </div>
+
+    <div class="section-lbl">家計へのインパクト</div>
+    <div class="impact-box" style="background:${imp.bg};border-color:${imp.border}">
+      <div class="impact-ico" style="background:${imp.bg};font-size:20px">${imp.symbol}</div>
+      <div class="impact-txt">${n.impact}</div>
+    </div>
+
+    <div class="section-lbl">解説</div>
+    <div class="desc-txt">${n.desc}</div>
+
+    <div class="section-lbl">やること</div>
+    <div class="action-box" style="background:${c.bg};border-color:${c.border}">
+      <div class="action-lbl" style="color:${c.text}">✓ アクション</div>
+      <div class="action-txt">${n.action}</div>
+    </div>
+
+    <div class="section-lbl">参考リンク</div>
+    <div class="links-row">
+      ${n.links.map(l=>`<a href="${l.url}" class="link-chip" target="_blank" rel="noopener">↗ ${l.label}</a>`).join('')}
+    </div>
+
+    <div class="section-lbl">グラレコ</div>
+    <div class="grafico-box">
+      <div class="grafico-hdr">◈ ビジュアルまとめ</div>
+      <div class="grafico-body">${n.grafico}</div>
+    </div>
+
+    <div class="d-actions">
+      <button class="d-action-btn" onclick="toggleSave('${n.id}')" id="saveBtn">
+        ${sv?'🔖 保存済み':'☆ あとで読む'}
+      </button>
+      <button class="d-action-btn primary" onclick="askClaude('${n.id}')">
+        💬 Claudeに相談
+      </button>
+    </div>
+  </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleSave(id){
+  if(savedIds.has(id)) savedIds.delete(id);
+  else savedIds.add(id);
+  localStorage.setItem('kakei_saved', JSON.stringify([...savedIds]));
+  showDetail(id);
+}
+
+function askClaude(id){
+  const n = NEWS.find(x=>x.id===id);
+  if(!n) return;
+  const q = encodeURIComponent('家計ニュース「'+n.title+'」について、医師夫婦の家計への具体的な影響とおすすめの対策を教えてください。');
+  window.open('https://claude.ai/new?q='+q, '_blank');
+}
+
+/* ──────────── SETTINGS ──────────── */
+function goSettings(){
+  document.getElementById('listView').style.display='none';
+  document.getElementById('detailView').style.display='none';
+  document.getElementById('settingsView').style.display='';
+  renderSettings();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderSettings(){
+  const sv = document.getElementById('settingsView');
+  sv.innerHTML=`<div class="settings">
+    <button class="s-back-row" onclick="renderList()">‹ 戻る</button>
+    <div class="s-title">通知・設定</div>
+
+    <div class="stats-grid">
+      <div class="stat-c"><div class="stat-v">${NEWS.length}</div><div class="stat-l">今週のニュース</div></div>
+      <div class="stat-c"><div class="stat-v">${NEWS.filter(n=>n.isNew).length}</div><div class="stat-l">新着</div></div>
+      <div class="stat-c"><div class="stat-v">${savedIds.size}</div><div class="stat-l">あとで読む</div></div>
+    </div>
+
+    <div class="s-sec-title">週次通知</div>
+    <div class="s-card">
+      <div class="s-row">
+        <div class="s-row-ico" style="background:rgba(59,130,246,0.1)">🔔</div>
+        <div class="s-row-body">
+          <div class="s-row-label">ブラウザ通知</div>
+          <div class="s-row-sub">新ニュースが追加されたときに通知</div>
+        </div>
+        <button class="toggle ${notifOn?'on':'off'}" onclick="toggleNotif()" aria-label="通知切替"></button>
+      </div>
+      <div class="s-row">
+        <div class="s-row-ico" style="background:rgba(34,197,94,0.1)">📅</div>
+        <div class="s-row-body">
+          <div class="s-row-label">通知曜日</div>
+          <div class="s-row-sub">毎週の更新チェック曜日</div>
+        </div>
+        <select class="week-sel" onchange="notifDay=this.value">
+          ${['月曜日','火曜日','水曜日','木曜日','金曜日','土曜日','日曜日'].map(d=>`<option ${d===notifDay?'selected':''}>${d}</option>`).join('')}
+        </select>
+      </div>
+      <div class="s-note">💡 Google・LINEとの連携はバックエンドサーバーが必要です。本格対応はVercelデプロイ後にNext.js＋LINE Messaging APIで実装できます。</div>
+    </div>
+
+    <div class="s-sec-title">外部アカウント連携</div>
+    <div class="s-card">
+      <div class="s-row">
+        <div class="s-row-ico" style="background:rgba(59,130,246,0.1)">G</div>
+        <div class="s-row-body">
+          <div class="s-row-label">Googleアカウント</div>
+          <div class="s-row-sub">${gConnected?'連携済み — Gmailで週次レポートを受信中':'連携してGmailで週次レポートを受信'}</div>
+        </div>
+        <button class="connect-btn ${gConnected?'done':''}" onclick="toggleG()">${gConnected?'✓ 連携済み':'連携する'}</button>
+      </div>
+      <div class="s-row">
+        <div class="s-row-ico" style="background:rgba(34,197,94,0.1)">L</div>
+        <div class="s-row-body">
+          <div class="s-row-label">LINE通知</div>
+          <div class="s-row-sub">${lineConnected?'連携済み — LINEで週次まとめを受信中':'LINEで週1回まとめを受信'}</div>
+        </div>
+        <button class="connect-btn ${lineConnected?'done':''}" onclick="toggleL()">${lineConnected?'✓ 連携済み':'連携する'}</button>
+      </div>
+    </div>
+
+    <div class="s-sec-title">ジャンル設定</div>
+    <div class="s-card">
+      ${GENRES.filter(g=>g.id!=='all').map(g=>`
+        <div class="s-row">
+          <div class="s-row-ico" style="background:var(--bg3)">${g.icon}</div>
+          <div class="s-row-body">
+            <div class="s-row-label">${g.label}</div>
+            <div class="s-row-sub">${NEWS.filter(n=>n.genre===g.id).length}件</div>
+          </div>
+          <button class="toggle on" aria-label="${g.label}の表示切替"></button>
+        </div>`).join('')}
+    </div>
+
+    <button class="claude-btn" onclick="window.open('https://claude.ai/new','_blank')">
+      💬 Claudeに機能追加を提案してもらう →
+    </button>
+  </div>`;
+}
+
+/* ──────────── NOTIF ──────────── */
+function toggleNotif(){
+  if(!notifOn){
+    if('Notification' in window){
+      Notification.requestPermission().then(p=>{
+        notifOn = p==='granted';
+        if(notifOn){
+          document.getElementById('notifDot').style.display='none';
+          new Notification('KAKEI 週刊家計ニュース',{
+            body:'通知を有効にしました。毎週'+notifDay+'に更新をお知らせします。',
+            icon:''
+          });
+        }
+        renderSettings();
+      });
+    }
+  } else {
+    notifOn=false;
+    renderSettings();
+  }
+}
+function toggleG(){gConnected=!gConnected;renderSettings()}
+function toggleL(){lineConnected=!lineConnected;renderSettings()}
+
+/* ──────────── AI FETCH ──────────── */
+async function fetchLatest(){
+  const btn = document.getElementById('refreshBtn');
+  const loader = document.getElementById('loader');
+  const msgs = ['最新ニュースを取得中…','医師夫婦向けに解説を生成中…','グラレコを組み立て中…'];
+  let mi = 0;
+  btn.style.opacity='0.4'; btn.disabled=true;
+  loader.classList.add('show');
+  const interval = setInterval(()=>{
+    mi=(mi+1)%msgs.length;
+    document.getElementById('loaderTxt').textContent=msgs[mi];
+  },1200);
+
+  try{
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:`日本の家計管理アドバイザー。年収1000万円の医師夫婦（インデックス投資家）向けに、今週のお金ニュースをJSONで1件返す。
+genreはenergy/invest/point/system/medical/living/life/travelのどれか。JSON only（マークダウン不要）。
+形式:{"id":"ai1","genre":"...","title":"...","date":"2026年5月 AI生成","impact":"...","impactLevel":"good|warn|bad","desc":"150字程度の解説","action":"具体的なアクション","links":[{"label":"参考リンク名","url":"https://実在するURL"}],"isNew":true}`,
+        messages:[{role:'user',content:'今週の医師夫婦向け家計ニュースを1件ください。'}]
+      })
+    });
+    const d = await res.json();
+    const txt = d.content?.find(c=>c.type==='text')?.text||'';
+    const clean = txt.replace(/```json|```/g,'').trim();
+    const item = JSON.parse(clean);
+    item.id = 'ai-'+Date.now();
+    item.grafico = `<svg viewBox="0 0 540 100" xmlns="http://www.w3.org/2000/svg" width="100%">
+      <rect x="4" y="20" width="530" height="60" rx="8" fill="rgba(79,142,247,0.08)" stroke="rgba(79,142,247,0.2)" stroke-width="1"/>
+      <text x="270" y="48" font-size="12" font-weight="500" fill="#60a5fa" text-anchor="middle" font-family="DM Mono,monospace">AI生成ニュース</text>
+      <text x="270" y="66" font-size="11" fill="#888" text-anchor="middle" font-family="DM Mono,monospace">${item.title?.slice(0,36)||''}</text>
+    </svg>`;
+    NEWS.unshift(item);
+    document.getElementById('notifDot').style.display='block';
+    updateHeader();
+    renderList();
+    showToast('新着ニュースを追加しました');
+  }catch(e){
+    showToast('取得に失敗しました。後でもう一度お試しください。');
+  }
+  clearInterval(interval);
+  loader.classList.remove('show');
+  btn.style.opacity='1'; btn.disabled=false;
+}
+
+/* ──────────── TOAST ──────────── */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ──────────── START ──────────── */
+init();
+</script>
+</body>
+</html>
